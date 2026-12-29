@@ -269,7 +269,7 @@ DestinationEntry empty_destination_entry;
 	_packet_hash_store.set_max_recs(_hashlist_maxsize);
 	_discovery_pr_tags.max_size(_max_pr_tags);
 
-#if defined(RNS_USE_FS) && RNS_PERSIST_KNOWN_DESTINATIONS
+#if defined(RNS_USE_FS) && RNS_PERSIST_STAMPS
 	// Initialize the destination stamp store regardless of transport
 	// mode: leaf nodes announce too, and re-mining announce stamps
 	// after every boot is far more costly than persisting them.
@@ -284,7 +284,7 @@ DestinationEntry empty_destination_entry;
 		Identity::_stamp_store.init(Utilities::OS::get_filesystem(), "./stamps/", false,
 			RNS_DESTINATION_STAMPS_SEGMENT_SIZE, RNS_DESTINATION_STAMPS_SEGMENT_COUNT);
 	}
-#endif // RNS_USE_FS && RNS_PERSIST_KNOWN_DESTINATIONS
+#endif // RNS_USE_FS && RNS_PERSIST_STAMPS
 
 	try {
 		// Initialize time-based variables *after* time offset update
@@ -554,6 +554,9 @@ DestinationEntry empty_destination_entry;
 				if (!_stamp_jobs.empty()) {
 					uint64_t deadline = OS::ltime() + (budget_ms ? budget_ms : Type::Transport::STAMP_BUDGET);
 					std::function<bool()> should_stop = [deadline]() { return OS::ltime() > deadline; };
+					// An unfinished job uses up the tick, so path and link
+					// requests, which time out, go before announces
+					std::stable_partition(_stamp_jobs.begin(), _stamp_jobs.end(), [](const StampJob& job) { return job._timeout > 0; });
 					for (auto iter = _stamp_jobs.begin(); iter != _stamp_jobs.end(); ) {
 						StampJob& job = *iter;
 
