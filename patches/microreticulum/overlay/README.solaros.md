@@ -9,7 +9,7 @@ every pin the script uses.
 
 | Tree | Revision |
 | --- | --- |
-| microReticulum | `6bd185fe2b1dfd30622f2a073bb89082b3691888` ([zerokelvin-dev fork](https://github.com/zerokelvin-dev/microReticulum), branch `main`: upstream 0.5.1 `master` plus the commits below) |
+| microReticulum | `21f4c4cc03e7d51440b0fc440b11f5ff6af58700` ([zerokelvin-dev fork](https://github.com/zerokelvin-dev/microReticulum), branch `main`: upstream 0.5.1 `master` plus the commits below) |
 | microStore | `d5282e6d8849dfd3a2ba9999a5ef403310ed292d` ([zerokelvin-dev fork](https://github.com/zerokelvin-dev/microStore), branch `solaros-vendor`: the same commit as upstream `master`) |
 | MsgPack | `1f552c31b940d6e9063ee17a4b3fa10c47b27169` |
 | ArxContainer | `d6affcd0bc83219b863c20abf7c269214db8db2a` |
@@ -52,7 +52,7 @@ microReticulum: upstream `5dd9af9c0559271c0efba97ed24cf4d8600c90a6` plus the com
 | `1f053dd` | `mine_stamp` hashes through `sha256()` and draws through `random()`. #117's miner calls rweather's `SHA256` and `RNG.rand()` directly, which this tree does not have. Like that version, it steps the stamp as a counter from one random start, which the announce stamp (value 25, about 2^25 candidates) needs on an ESP32 | [#117](https://github.com/attermann/microReticulum/pull/117) |
 | `85acb9b` | Mined announce stamps have their own option, `RNS_PERSIST_STAMPS`, on by default, so they are saved here although known destinations are not | [fork #21](https://github.com/zerokelvin-dev/microReticulum/pull/21) |
 | `0fadcce` | `SHA256Prefix` hashes the announce workblock once per search instead of once per candidate, 2.7x faster on an ESP32-S3. The overlay's `Hashes.cpp` implements it on SolarOS's crypto | [fork #22](https://github.com/zerokelvin-dev/microReticulum/pull/22) |
-| `0d07a26` | Path and link request stamps, which have a deadline, are mined before announce stamps, which can take many minutes | [fork #25](https://github.com/zerokelvin-dev/microReticulum/pull/25) |
+| `0d07a26`, `4df17c9` | Path and link request stamps, which have a deadline, are mined before announce stamps, which can take many minutes and get one tick in eight | [fork #25](https://github.com/zerokelvin-dev/microReticulum/pull/25) |
 
 microStore: upstream `d5282e6d8849dfd3a2ba9999a5ef403310ed292d` with nothing on top.
 
